@@ -38,9 +38,9 @@ label{font-size:13px;font-weight:600;display:block;margin-top:10px}
 <div id="app"></div><div id="sheet"><div id="sb"></div></div><div id="toast"></div><nav><div id="nav"></div></nav>
 <script src="config.js"></script>
 <script>
-const VER='2';
+const VER='4';
 const CFG=(typeof CLIENT_ID!=='undefined'&&String(CLIENT_ID).indexOf('PASTE')<0)?CLIENT_ID:'';
-const SC='https://www.googleapis.com/auth/drive.file',ROOT='Arsip Keluarga',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
+const SC='https://www.googleapis.com/auth/drive',ROOT='Arsip Keluarga',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CATS=[['ktp','KTP','🪪'],['kk','Kartu Keluarga','👨‍👩‍👧'],['akta','Akta','📜'],['ijazah','Ijazah','🎓'],['paspor','Paspor','🛂'],['sertifikat','Sertifikat','📄'],['foto','Foto Formal','📸'],['lainnya','Lainnya','🗂️']];
@@ -65,7 +65,7 @@ const touch=()=>{S.t=Date.now();loc();clearTimeout(pt);pt=setTimeout(pushMeta,90
 
 /* ---------- Google Drive ---------- */
 function auth(k,prompt){return new Promise((res,rej)=>{if(!window.google)return rej(new Error('Skrip Google belum termuat. Cek koneksi internet.'));
-const c=google.accounts.oauth2.initTokenClient({client_id:CID,scope:SC,callback:r=>{if(r.error)return rej(r);T[k]={t:r.access_token,e:Date.now()+(r.expires_in-60)*1000};res(r.access_token)},error_callback:rej});c.requestAccessToken({prompt})})}
+const c=google.accounts.oauth2.initTokenClient({client_id:CID,scope:SC,hint:(S.acc[k]||'').includes('@')?S.acc[k]:undefined,callback:r=>{if(r.error)return rej(r);T[k]={t:r.access_token,e:Date.now()+(r.expires_in-60)*1000};res(r.access_token)},error_callback:rej});c.requestAccessToken({prompt})})}
 async function g(k,path,opt={}){if(!T[k]||Date.now()>T[k].e)await auth(k,'');const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{Authorization:'Bearer '+T[k].t,...(opt.headers||{})}});if(!r.ok)throw new Error((await r.text()).slice(0,180));return r}
 const jpost=(b,m)=>({method:m||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 async function fold(k,path){const F=S.fid[k];if(F[path])return F[path];const p=path.split('/'),name=p.pop(),parent=p.length?await fold(k,p.join('/')):'root';
@@ -79,7 +79,7 @@ if(id)await g(k,UP+'/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-
 async function loadRemote(){try{const root=await fold('a',ROOT);const q=encodeURIComponent("name='arsip.json' and '"+root+"' in parents and trashed=false");const j=await(await g('a','files?q='+q+'&fields=files(id)')).json();
 if(j.files[0]){const id=j.files[0].id,r=await(await g('a','files/'+id+'?alt=media')).json();if((r.t||0)>S.t){S=Object.assign(SEED(),r);S.fid.a._m=id;loc()}else S.fid.a._m=id}}catch(e){toast('Gagal membaca data dari Drive: '+e.message)}}
 async function refQ(k){if(!T[k])return;try{Q[k]=(await(await g(k,'about?fields=storageQuota')).json()).storageQuota}catch(e){}}
-async function connect(k){try{await auth(k,'select_account');let em='';try{em=((await(await g(k,'about?fields=user(emailAddress)')).json()).user||{}).emailAddress||''}catch(e){}
+async function connect(k,force){try{await auth(k,(!force&&(S.acc[k]||'').includes('@'))?'':'select_account');let em='';try{em=((await(await g(k,'about?fields=user(emailAddress)')).json()).user||{}).emailAddress||''}catch(e){}
 const o=k=='a'?'b':'a';if(em&&S.acc[o]==em){T[k]=null;return toast('Akun itu sudah dipakai sebagai '+(o=='a'?'utama':'cadangan')+'. Pilih akun Google yang berbeda.')}
 S.acc[k]=em||'(akun '+k+')';await refQ(k);if(k=='a')await loadRemote();touch();route();toast('Terhubung: '+S.acc[k])}catch(e){toast('Gagal menghubungkan: '+(e.error||e.message||e))}}
 async function share(c,s){const id=await fold('a',pathOf(c,s.n));const want=s.who.map(by).filter(m=>m&&m.email).map(m=>m.email.toLowerCase());
@@ -104,7 +104,7 @@ function saveCid(){const v=$('#cid').value.trim();if(!v.includes('.apps.googleus
 function home(){const soon=S.docs.filter(d=>{const l=left(d.exp);return l!=null&&l<=90}).sort((a,b)=>left(a.exp)-left(b.exp)),pend=S.docs.filter(d=>!d.ids.b).length;
 return`<h1>Arsip Keluarga</h1><div class="mut">Dokumen penting keluarga di Google Drive</div>
 <div class="hero"><div style="font-size:13px">Total dokumen tersimpan</div><b>${S.docs.length}</b><div class="row"><div><strong>${S.members.length}</strong>anggota</div><div><strong>${soon.length}</strong>perlu diperbarui</div><div><strong>${pend}</strong>belum tercadang</div></div></div>
-${T.a?'':'<div class="warn">Drive belum terhubung di sesi ini. Buka tab Atur, lalu hubungkan akun utama dan akun cadangan.</div>'}${qrow('a','Drive utama')}${qrow('b','Drive cadangan')}
+${T.a&&T.b?'':`<div class="warn">Drive belum terhubung di sesi ini. Ketuk tombol di bawah untuk masuk.${T.a?'':`<button class="btn" onclick="connect('a')">Hubungkan Drive utama</button>`}${T.b?'':`<button class="btn alt" onclick="connect('b')">Hubungkan Drive cadangan</button>`}</div>`}${qrow('a','Drive utama')}${qrow('b','Drive cadangan')}
 <h2>Kategori</h2><div class="grid">${CATS.map(c=>`<button class="cat" onclick="location.hash='docs:${c[0]}'"><span>${c[2]}</span><b>${c[1]}</b><i>${S.docs.filter(d=>d.cat==c[0]).length} dok</i></button>`).join('')}</div>
 <h2>Segera kedaluwarsa</h2>${soon.length?soon.map(docItem).join(''):'<div class="card mut">Belum ada. Isi tanggal berlaku saat menambah dokumen agar muncul di sini.</div>'}`}
 function docs(f){const q=($('#q')||{}).value||'',sb=f?subs(f):[];if(SUBF&&!sb.some(s=>s.n==SUBF))SUBF='';const ci=sb.findIndex(x=>x.n==SUBF),cur=sb[ci];
@@ -119,7 +119,7 @@ return h?`<div class="tree"><ul>${h}</ul></div><div class="mut" style="margin-to
 function family(){return`<h1>Keluarga</h1><div class="chips"><button class="chip ${FV=='list'?'on':''}" onclick="FV='list';route()">Daftar</button><button class="chip ${FV=='tree'?'on':''}" onclick="FV='tree';route()">Pohon keluarga</button></div>
 ${FV=='tree'?tree():(S.members.length?S.members.map(m=>`<button class="item" onclick="memberSheet(${m.id})"><span class="ic">${m.dd?'🕊️':'👤'}</span><div><b>${esc(m.name)}</b><span class="mut">${esc(life(m))}${m.hp?' · 📞 '+esc(m.hp):''}</span></div></button>`).join(''):'<div class="card mut">Belum ada anggota.</div>')}<button class="btn" onclick="memForm(0)">+ Tambah anggota</button>`}
 function settings(){const pend=S.docs.filter(d=>!d.ids.b).length;return`<h1>Atur</h1><div class="mut">Akun, kuota, dan cadangan</div>
-<h2>Akun Google</h2>${qrow('a','Drive utama')}<button class="btn" onclick="connect('a')">${T.a?'Ganti akun utama':'Hubungkan Drive utama'}</button>${qrow('b','Drive cadangan')}<button class="btn" onclick="connect('b')">${T.b?'Ganti akun cadangan':'Hubungkan Drive cadangan'}</button>
+<h2>Akun Google</h2>${qrow('a','Drive utama')}<button class="btn" onclick="connect('a',${T.a?1:0})">${T.a?'Ganti akun utama':'Hubungkan Drive utama'}</button>${qrow('b','Drive cadangan')}<button class="btn" onclick="connect('b',${T.b?1:0})">${T.b?'Ganti akun cadangan':'Hubungkan Drive cadangan'}</button>
 <div class="mut" style="margin-top:8px">Sesi login habis sekitar 1 jam dan hilang saat halaman dimuat ulang. Hubungkan lagi saat dibutuhkan. Pakai dua akun yang berbeda.</div>
 <h2>Cadangan</h2><div class="card"><div class="mut">${pend} dokumen belum punya salinan di Drive cadangan.</div><button class="btn" onclick="sync()">Sinkronkan ke cadangan</button><button class="btn alt" onclick="exportJson()">Unduh data (JSON)</button><div class="mut" style="margin-top:8px">Untuk lapis ketiga, pasang Google Drive untuk desktop atau unduh folder “Arsip Keluarga” secara berkala ke HDD atau flashdisk.</div></div>
 <h2>Lainnya</h2><div class="mut">Versi aplikasi: ${VER}</div><button class="btn alt" onclick="if(confirm('Hapus Client ID tersimpan?')){localStorage.removeItem('ak_cid');CID=CFG;route()}">Ganti Client ID</button>`}
@@ -143,8 +143,10 @@ for(const k of['a','b'])if(T[k]){try{d.ids[k]=await up(k,await fold(k,pathOf(c,s
 if(!d.ids.a){b.disabled=false;b.textContent='Unggah ke Drive';return}
 S.docs.push(d);touch();closeSheet();route();toast(d.ids.b?'Tersimpan di Drive utama dan cadangan.':'Tersimpan di Drive utama. Cadangan belum tersalin.');refQ('a').then(()=>refQ('b')).then(()=>route())}
 async function detail(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const e=exp(d);sheet(`<h2 style="margin-top:0">${esc(d.title)}</h2><div class="mut">${cat(d.cat)[1]}${d.sub?' / '+esc(d.sub):''} · ${esc(mem(d.member))} · ${fmt(d.size||0)}</div><div class="tag ${e[1]}" style="margin:6px 0">${e[0]}</div><div class="mut">Drive utama: ${d.ids.a?'✓':'✗'} · Drive cadangan: ${d.ids.b?'✓':'belum'}</div><div id="pv"></div>
-${d.ids.a?`<a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${d.ids.a}/view">Buka di Drive utama</a>`:''}<button class="btn alt" onclick="delDoc(${id})">Hapus dokumen</button><button class="btn" onclick="closeSheet()">Tutup</button>`);
+${d.ids.a?`<a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${d.ids.a}/view">Buka di Drive utama</a>`:''}<button class="btn" onclick="dl(${id})">Unduh file</button><button class="btn alt" onclick="delDoc(${id})">Hapus dokumen</button><button class="btn" onclick="closeSheet()">Tutup</button>`);
 if(T.a&&d.ids.a&&(d.type||'').startsWith('image/')){try{const bl=await(await g('a','files/'+d.ids.a+'?alt=media')).blob(),el=$('#pv');if(el)el.innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="Pratinjau" style="max-width:100%;border-radius:12px;margin:10px 0">'}catch(x){}}}
+async function dl(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const k=T.a&&d.ids.a?'a':(T.b&&d.ids.b?'b':'');if(!k)return toast('Hubungkan Drive yang menyimpan file ini dulu.');toast('Mengunduh...');
+try{const bl=await(await g(k,'files/'+d.ids[k]+'?alt=media')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('File diunduh.')}catch(e){toast('Gagal mengunduh: '+e.message)}}
 async function delDoc(id){const d=S.docs.find(x=>x.id==id);if(!confirm('Hapus dokumen ini dari Drive (yang sedang terhubung)?'))return;let miss=false;for(const k of['a','b'])if(d.ids[k]){if(T[k]){try{await g(k,'files/'+d.ids[k],{method:'DELETE'})}catch(e){}}else miss=true}
 S.docs=S.docs.filter(x=>x.id!=id);touch();closeSheet();route();toast(miss?'Dihapus. Salinan di akun yang tidak terhubung masih ada di Drive-nya.':'Dokumen dihapus.')}
 function memForm(id){const m=id?by(id):{},opt=k=>'<option value="">-</option>'+S.members.filter(x=>x.id!=id).map(x=>`<option value="${x.id}" ${m[k]==x.id?'selected':''}>${esc(x.name)}</option>`).join('');
