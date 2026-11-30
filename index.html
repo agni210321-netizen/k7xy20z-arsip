@@ -85,6 +85,11 @@ nav a{font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-directio
 nav a.on{color:var(--ac)}
 nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fab{width:64px;height:64px;border-radius:20px;background:var(--ac);color:#1a0a12;font-size:34px;line-height:1;margin:-32px auto 0;box-shadow:0 8px 24px rgba(247,168,201,.35);border:0;cursor:pointer;display:block}
+.pvc{width:100%;border-radius:12px;background:#fff;display:block}
+.pvn{display:flex;gap:8px;margin-top:6px}
+.pvt{white-space:pre-wrap;word-break:break-word;background:#0b090a;border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:12px;max-height:300px;overflow:auto;margin:0}
+.ovl{position:fixed;inset:0;background:#000c;z-index:20;align-items:flex-end;justify-content:center}
+.ovl .sh{background:var(--card);border:1px solid var(--bd);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 .fam{--w:88px;background:#fff;color:#222;border-radius:18px;padding:18px 10px 26px;overflow-x:auto}
@@ -110,7 +115,7 @@ nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;
 <div id="app"></div><div id="sheet"><div id="sb"></div></div><div id="toast"></div><nav><div id="nav"></div></nav>
 <script src="config.js"></script>
 <script>
-const VER='8';
+const VER='9';
 const CFG=(typeof CLIENT_ID!=='undefined'&&String(CLIENT_ID).indexOf('PASTE')<0)?CLIENT_ID:'';
 const SC='https://www.googleapis.com/auth/drive',ROOT='Arsip Keluarga',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
 const $=s=>document.querySelector(s);
@@ -231,7 +236,7 @@ if(!T.a)return toast('Tersimpan. Hubungkan Drive utama, lalu tekan Atur akses la
 function fillSub(){const s=subs($('#a2').value);$('#a6').innerHTML=s.length?s.map(x=>`<option>${esc(x.n)}</option>`).join(''):'<option value="">(tanpa subfolder)</option>'}
 function addSheet(){sheet(`<h2 style="margin-top:0">Tambah dokumen</h2><label for="a1">Nama dokumen</label><input id="a1" placeholder="mis. Ijazah S1 Budi">
 <label for="a2">Kategori</label><select id="a2" onchange="fillSub()">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select><label for="a6">Subfolder</label><select id="a6"></select>
-<label for="a3">Pemilik dokumen</label><select id="a3"><option value="0">Tanpa pemilik / milik bersama</option>${S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select><label for="a4">Tanggal berlaku (opsional)</label><input id="a4" type="date"><label for="a5">File (semua jenis file)</label><input id="a5" type="file">
+<label for="a3">Pemilik dokumen</label><select id="a3"><option value="0">Tanpa pemilik / milik bersama</option>${S.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select><label for="a4">Tanggal berlaku (opsional)</label><input id="a4" type="date"><label for="a5">File (semua jenis file)</label><input id="a5" type="file" onchange="prevLocal()"><div id="pvu"></div>
 <button class="btn" id="sv" onclick="addDoc()">Unggah ke Drive</button><button class="btn alt" onclick="closeSheet()">Batal</button>`);const h=location.hash.split(':')[1];if(h&&cat(h)[0]==h)$('#a2').value=h;fillSub();if(SUBF)$('#a6').value=SUBF}
 async function addDoc(){const t=$('#a1').value.trim(),f=$('#a5').files[0];if(!t)return toast('Isi nama dokumen dulu.');if(!f)return toast('Pilih file dulu.');if(!T.a)return toast('Hubungkan Drive utama dulu di tab Atur.');if(f.size>100*MB&&!confirm('File lebih dari 100 MB. Lanjutkan?'))return;
 for(const k of['a','b']){const q=Q[k];if(T[k]&&q&&+q.limit&&(+q.usage+f.size)>+q.limit*.8&&!confirm('Drive '+(k=='a'?'utama':'cadangan')+' akan melewati 80% kuota. Lanjutkan?'))return}
@@ -239,9 +244,35 @@ const c=$('#a2').value,sb=$('#a6').value,d={id:Date.now(),title:t,cat:c,sub:sb,m
 for(const k of['a','b'])if(T[k]){try{d.ids[k]=await up(k,await fold(k,pathOf(c,sb)),nm(d),f)}catch(e){toast('Unggah ke Drive '+(k=='a'?'utama':'cadangan')+' gagal: '+e.message)}}
 if(!d.ids.a){b.disabled=false;b.textContent='Unggah ke Drive';return}
 S.docs.push(d);touch();closeSheet();route();toast(d.ids.b?'Tersimpan di Drive utama dan cadangan.':'Tersimpan di Drive utama. Cadangan belum tersalin.');refQ('a').then(()=>refQ('b')).then(()=>route())}
+var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfjs(){return new Promise(function(res,rej){if(window.pdfjsLib)return res();var s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';res()};s.onerror=function(){rej(new Error('Penampil PDF tidak bisa dimuat. Cek internet.'))};document.head.appendChild(s)})}
+function pvKind(t,n){t=(t||'').toLowerCase();n=(n||'').toLowerCase();
+if(t=='image/heic'||/\.(heic|heif)$/.test(n))return'x';
+if(t.indexOf('image/')==0||/\.(jpe?g|png|gif|webp|bmp|svg)$/.test(n))return'img';
+if(t=='application/pdf'||/\.pdf$/.test(n))return'pdf';
+if(t.indexOf('video/')==0||/\.(mp4|webm|mov)$/.test(n))return'vid';
+if(t.indexOf('audio/')==0||/\.(mp3|m4a|wav|ogg)$/.test(n))return'aud';
+if(t.indexOf('text/')==0||/\.(txt|csv|json|md)$/.test(n))return'txt';return'x'}
+async function pdfView(el,buf){await loadPdfjs();var doc=await pdfjsLib.getDocument({data:buf}).promise,n=1;
+el.innerHTML='<canvas class="pvc"></canvas><div class="mut pvi" style="margin-top:6px"></div><div class="pvn"><button class="btn alt">Sebelumnya</button><button class="btn alt">Berikutnya</button></div>';
+var cv=el.querySelector('canvas'),inf=el.querySelector('.pvi'),bs=el.querySelectorAll('.pvn button');
+async function draw(){var pg=await doc.getPage(n),w=el.clientWidth||320,v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(3,w/v0.width*(window.devicePixelRatio||1))});cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;inf.textContent='Halaman '+n+' dari '+doc.numPages;bs[0].disabled=n<=1;bs[1].disabled=n>=doc.numPages}
+bs[0].onclick=function(){if(n>1){n--;draw()}};bs[1].onclick=function(){if(n<doc.numPages){n++;draw()}};await draw()}
+async function pvRender(el,blob,name){var k=pvKind(blob.type,name),u;
+if(k=='img'){u=URL.createObjectURL(blob);el.innerHTML='<img src="'+u+'" alt="Pratinjau" style="max-width:100%;border-radius:12px;display:block;margin:0 auto;background:#fff">';return}
+if(k=='vid'){u=URL.createObjectURL(blob);el.innerHTML='<video controls playsinline src="'+u+'" style="width:100%;border-radius:12px"></video>';return}
+if(k=='aud'){u=URL.createObjectURL(blob);el.innerHTML='<audio controls src="'+u+'" style="width:100%"></audio>';return}
+if(k=='txt'){var t=await blob.slice(0,4000).text();el.innerHTML='<pre class="pvt">'+esc(t)+'</pre>';return}
+if(k=='pdf'){u=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));try{await pdfView(el,await blob.arrayBuffer())}catch(e){el.innerHTML='<iframe src="'+u+'" style="width:100%;height:60vh;border:0;border-radius:12px;background:#fff"></iframe><div class="mut" style="margin-top:6px">Penampil cadangan dipakai ('+esc(e.message)+'). Jika kosong, gunakan Unduh.</div>'}return}
+el.innerHTML='<div class="card mut">Pratinjau tidak tersedia untuk jenis file ini ('+esc(blob.type||name||'tidak dikenal')+'). Gunakan Unduh untuk membukanya.</div>'}
+function prevLocal(){var f=$('#a5').files[0],el=$('#pvu');if(!f){el.innerHTML='';return}
+el.innerHTML='<div class="mut" style="margin-top:8px">Pratinjau sebelum diunggah: '+esc(f.name)+' · '+(f.size/1048576).toFixed(1)+' MB</div><div id="pvb" style="margin-top:8px"></div>';
+pvRender($('#pvb'),f,f.name).catch(function(e){var b=$('#pvb');if(b)b.innerHTML='<div class="card mut">'+esc(e.message)+'</div>'})}
 async function detail(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const e=exp(d);sheet(`<h2 style="margin-top:0">${esc(d.title)}</h2><div class="mut">${cat(d.cat)[1]}${d.sub?' / '+esc(d.sub):''} · ${esc(mem(d.member))} · ${fmt(d.size||0)}</div><div class="tag ${e[1]}" style="margin:6px 0">${e[0]}</div><div class="mut">Drive utama: ${d.ids.a?'✓':'✗'} · Drive cadangan: ${d.ids.b?'✓':'belum'}</div><div id="pv"></div>
 ${d.ids.a?`<a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${d.ids.a}/view">Buka di Drive utama</a>`:''}<button class="btn" onclick="dl(${id})">Unduh file</button><button class="btn alt" onclick="delDoc(${id})">Hapus dokumen</button><button class="btn" onclick="closeSheet()">Tutup</button>`);
-if(T.a&&d.ids.a&&(d.type||'').startsWith('image/')){try{const bl=await(await g('a','files/'+d.ids.a+'?alt=media')).blob(),el=$('#pv');if(el)el.innerHTML='<img src="'+URL.createObjectURL(bl)+'" alt="Pratinjau" style="max-width:100%;border-radius:12px;margin:10px 0">'}catch(x){}}}
+const k=T.a&&d.ids.a?'a':(T.b&&d.ids.b?'b':''),el=$('#pv');if(!el)return;if(!k){el.innerHTML='<div class="card mut" style="margin:10px 0">Hubungkan Drive untuk melihat pratinjau.</div>';return}
+el.innerHTML='<div class="mut" style="margin:10px 0">Memuat pratinjau...</div>';
+try{const bl=await(await g(k,'files/'+d.ids[k]+'?alt=media')).blob(),t=$('#pv');if(!t)return;t.style.margin='10px 0';await pvRender(t,bl,nm(d))}catch(x){const t=$('#pv');if(t)t.innerHTML='<div class="card mut">Pratinjau gagal dimuat: '+esc(x.message)+'</div>'}}
 async function dl(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const k=T.a&&d.ids.a?'a':(T.b&&d.ids.b?'b':'');if(!k)return toast('Hubungkan Drive yang menyimpan file ini dulu.');toast('Mengunduh...');
 try{const bl=await(await g(k,'files/'+d.ids[k]+'?alt=media')).blob(),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('File diunduh.')}catch(e){toast('Gagal mengunduh: '+e.message)}}
 async function delDoc(id){const d=S.docs.find(x=>x.id==id);if(!confirm('Hapus dokumen ini dari Drive (yang sedang terhubung)?'))return;let miss=false;for(const k of['a','b'])if(d.ids[k]){if(T[k]){try{await g(k,'files/'+d.ids[k],{method:'DELETE'})}catch(e){}}else miss=true}
