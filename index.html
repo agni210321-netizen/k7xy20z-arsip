@@ -90,6 +90,13 @@ nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;
 .pvt{white-space:pre-wrap;word-break:break-word;background:#0b090a;border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:12px;max-height:300px;overflow:auto;margin:0}
 .ovl{position:fixed;inset:0;background:#000c;z-index:20;align-items:flex-end;justify-content:center}
 .ovl .sh{background:var(--card);border:1px solid var(--bd);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
+.lk.xs{border-top-style:dashed}
+.tr li.ad::before,.tr li.ad::after{border-top-style:dotted;border-left-style:dotted}
+.pr{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#d6336c;border-radius:8px;padding:1px 7px;margin-top:3px}
+.pl{color:#4ade80;text-decoration:none;font-weight:700}.wab{display:inline-block;background:#25d366;color:#fff;border-radius:10px;padding:2px 8px;font-size:10.5px;font-weight:700;margin-top:3px}
+.trw .pl{color:#157a44}
+.chk label{display:block;margin-top:6px;font-size:14px;font-weight:400}
+.chk input{width:auto;margin:0 8px 0 0}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 .fam{--w:88px;background:#fff;color:#222;border-radius:18px;padding:18px 10px 26px;overflow-x:auto}
@@ -115,7 +122,7 @@ nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;
 <div id="app"></div><div id="sheet"><div id="sb"></div></div><div id="toast"></div><nav><div id="nav"></div></nav>
 <script src="config.js"></script>
 <script>
-const VER='9';
+const VER='10';
 const CFG=(typeof CLIENT_ID!=='undefined'&&String(CLIENT_ID).indexOf('PASTE')<0)?CLIENT_ID:'';
 const SC='https://www.googleapis.com/auth/drive',ROOT='Arsip Keluarga',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
 const $=s=>document.querySelector(s);
@@ -127,7 +134,7 @@ let S=SEED();try{const r=localStorage.getItem('ak2');if(r)S=Object.assign(SEED()
 let CID=CFG||(localStorage.getItem('ak_cid')||'');
 const T={a:null,b:null},Q={a:null,b:null};let SUBF='',FV='list',CHILDOF=0;
 const MB=1048576,GB=1073741824,fmt=b=>b>=GB?(b/GB).toFixed(2)+' GB':(b/MB).toFixed(1)+' MB';
-const wa=h=>{const d=String(h||'').replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d};
+const wa=h=>{const d=String(h||'').replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d.startsWith('8')?'62'+d:d};
 const subs=c=>(S.sub&&S.sub[c])||[],by=id=>S.members.find(m=>m.id==id),mem=id=>(by(id)||{name:'-'}).name;
 const pathOf=(c,s)=>ROOT+'/'+cat(c)[1]+(s?'/'+s:''),ext=d=>d.name&&d.name.includes('.')?d.name.slice(d.name.lastIndexOf('.')):'',nm=d=>d.title+ext(d);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4500)};
@@ -204,22 +211,61 @@ return'<svg viewBox="0 0 64 64" aria-hidden="true">'
 +'<circle cx="27" cy="'+(ch?34:31)+'" r="1.6" fill="#333"/><circle cx="37" cy="'+(ch?34:31)+'" r="1.6" fill="#333"/>'
 +'<path d="M27 '+(ch?39:36)+'q5 4 10 0" stroke="#a5532f" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
 +(el?'<circle cx="27" cy="31" r="4.6" fill="none" stroke="#555" stroke-width="1.2"/><circle cx="37" cy="31" r="4.6" fill="none" stroke="#555" stroke-width="1.2"/><path d="M31.6 31h.8" stroke="#555" stroke-width="1.2"/>':'')+'</svg>'}
-function pcard(m,click,ph){var a=m.bd?yrs(m.bd,m.dd):null,bc=(a!=null&&a<13)?'#f2cf5a':m.g=='P'?'#f0883c':m.g=='L'?'#74b873':'#f2cf5a';
-return'<div class="pcw'+(m.dd?' dead':'')+'" '+click+'><div class="pa" style="border-color:'+bc+'">'+avatar(m)+'</div><div class="pn">'+esc(m.name)+'</div>'
+function pcard(m,click,ph,K){var a=m.bd?yrs(m.bd,m.dd):null,bc=(a!=null&&a<13)?'#f2cf5a':m.g=='P'?'#f0883c':m.g=='L'?'#74b873':'#f2cf5a';
+return'<div class="pcw'+(m.dd?' dead':'')+'" '+click+'><div class="pa" style="border-color:'+bc+'">'+avatar(m)+'</div><div class="pn">'+esc(m.name)+'</div>'+(K&&K[m.id]?'<div class="pr">'+esc(K[m.id])+'</div>':'')
 +'<div class="ps">'+esc(m.dd?'Berpulang'+(a!=null?' · '+a+' th':''):(a!=null?a+' th':''))+'</div>'+(m.hp?'<div class="ps">'+ph(m)+'</div>':'')+'</div>'}
-function treeHTML(M,by,click,ph){var seen={};
-function node(n){seen[n.id]=1;var sp=n.sp&&by(n.sp);if(sp)seen[sp.id]=1;var a=n,b=sp;if(sp&&n.g=='L'&&sp.g=='P'){a=sp;b=n}
-var ps=[n.id,sp&&sp.id].filter(Boolean),h='';
-M.forEach(function(c){if(!seen[c.id]&&((c.fa&&ps.indexOf(c.fa)>-1)||(c.mo&&ps.indexOf(c.mo)>-1)))h+=node(c)});
-return'<li><div class="cp">'+pcard(a,click(a),ph)+(b?'<span class="lk"></span>'+pcard(b,click(b),ph):'')+'</div>'+(h?'<ul>'+h+'</ul>':'')+'</li>'}
-var out='';M.filter(function(m){var sp=m.sp&&by(m.sp);return!m.fa&&!m.mo&&!(sp&&(sp.fa||sp.mo))}).forEach(function(m){if(!seen[m.id])out+='<ul>'+node(m)+'</ul>'});
+function waLinks(m){return'<a class="pl" href="tel:+'+wa(m.hp)+'" onclick="event.stopPropagation()">📞 '+esc(m.hp)+'</a> <a class="pl" target="_blank" rel="noopener" href="https://wa.me/'+wa(m.hp)+'" onclick="event.stopPropagation()">💬 WhatsApp</a>'}
+function waTree(m){return'<a class="pl" href="tel:+'+wa(m.hp)+'" onclick="event.stopPropagation()">📞 '+esc(m.hp)+'</a> <a class="pl" target="_blank" rel="noopener" href="https://wa.me/'+wa(m.hp)+'" onclick="event.stopPropagation()" title="Chat WhatsApp" aria-label="Chat WhatsApp"><span class="wab">💬 WhatsApp</span></a>'}
+function kin(M,by,id){var me=by(id);if(!me)return null;var out={};
+function set(x,l){if(x&&out[x.id]===undefined)out[x.id]=l}
+function P(p){return[p.fa,p.mo].filter(Boolean).map(by).filter(Boolean)}
+function C(p){return M.filter(function(c){return c.fa==p.id||c.mo==p.id})}
+function S(p){return[p.sp].concat(p.ex||[]).filter(Boolean).map(by).filter(Boolean)}
+function G(x,a,b){return x.g=='L'?a:x.g=='P'?b:a+'/'+b}
+function stp(o,s){return o.sp==s.id||!!s.dd||!!o.dd}
+function sib(p){return M.filter(function(x){return x.id!=p.id&&P(x).some(function(q){return P(p).some(function(r){return r.id==q.id})})})}
+var par=P(me);function isPar(s){return par.some(function(r){return r.id==s.id})}
+set(me,'Saya');
+S(me).forEach(function(s){set(s,G(s,'Suami','Istri')+((me.ex||[]).indexOf(s.id)>-1&&!s.dd&&!me.dd?' (mantan)':''))});
+var anc={};(function up(p,d){if(d>5)return;P(p).forEach(function(q){if(!anc[q.id]){anc[q.id]=d;up(q,d+1)}})})(me,1);
+M.forEach(function(x){var d=anc[x.id];if(d)set(x,d==1?G(x,'Ayah','Ibu'):d==2?G(x,'Kakek','Nenek')+' (Eyang)':d==3?'Buyut':'Leluhur')});
+var dsc={};(function dn(p,d){if(d>6)return;C(p).forEach(function(c){if(!dsc[c.id]){dsc[c.id]=d;dn(c,d+1)}})})(me,1);
+M.forEach(function(x){var d=dsc[x.id];if(d)set(x,d==1?(x.ad?'Anak angkat':'Anak'):d==2?'Cucu':d==3?'Cicit':d==4?'Piut':'Keturunan')});
+par.forEach(function(q){S(q).forEach(function(s){if(!isPar(s))set(s,stp(q,s)?G(s,'Ayah tiri','Ibu tiri'):'Mantan pasangan orang tua')})});
+S(me).forEach(function(s){C(s).forEach(function(c){set(c,stp(me,s)?'Anak tiri':'Anak dari mantan pasangan')})});
+sib(me).forEach(function(x){var full=x.fa&&x.fa==me.fa&&x.mo&&x.mo==me.mo;set(x,full?(x.bd&&me.bd?(x.bd<me.bd?'Kakak':'Adik'):'Saudara'):'Saudara tiri')});
+par.forEach(function(q){S(q).forEach(function(s){if(!isPar(s)&&stp(q,s))C(s).forEach(function(c){set(c,'Saudara tiri')})})});
+par.forEach(function(q){sib(q).forEach(function(u){set(u,G(u,'Paman','Bibi'));S(u).forEach(function(s){set(s,G(s,'Paman','Bibi'))});C(u).forEach(function(c){set(c,'Sepupu')})})});
+sib(me).forEach(function(s){C(s).forEach(function(n){set(n,'Keponakan');C(n).forEach(function(g){set(g,'Cucu keponakan')})})});
+S(me).forEach(function(s){P(s).forEach(function(q){set(q,'Mertua')});sib(s).forEach(function(x){set(x,'Ipar')})});
+sib(me).forEach(function(s){S(s).forEach(function(x){set(x,'Ipar')})});
+C(me).forEach(function(c){S(c).forEach(function(x){set(x,'Menantu')})});
+M.forEach(function(x){if(anc[x.id]==2)sib(x).forEach(function(y){set(y,'Saudara eyang')})});
+return out}
+function treeHTML(M,by,click,ph,K){var seen={};
+function S(n){return[n.sp].concat(n.ex||[]).filter(Boolean).map(by).filter(Boolean)}
+function lk(a,b,cur){return'<span class="lk'+((cur||a.dd||b.dd)?'':' xs')+'"></span>'}
+function node(n){seen[n.id]=1;var all=S(n).filter(function(s){return!seen[s.id]});all.forEach(function(s){seen[s.id]=1});
+var cur=null,ex=[];all.forEach(function(s){if(s.id==n.sp)cur=s;else ex.push(s)});
+var cx=[];if(cur)S(cur).forEach(function(s){if(!seen[s.id]){seen[s.id]=1;cx.push(s)}});
+var ids=[n.id].concat(all.map(function(s){return s.id}),cx.map(function(s){return s.id})),h='';
+M.forEach(function(c){if(!seen[c.id]&&((c.fa&&ids.indexOf(c.fa)>-1)||(c.mo&&ids.indexOf(c.mo)>-1)))h+=node(c)});
+var a=n,b=cur;if(!ex.length&&!cx.length&&cur&&n.g=='L'&&cur.g=='P'){a=cur;b=n}
+var row='';ex.forEach(function(s){row+=pcard(s,click(s),ph,K)+lk(s,n,false)});
+row+=pcard(a,click(a),ph,K)+(b?lk(a,b,true)+pcard(b,click(b),ph,K):'');
+cx.forEach(function(s){row+=lk(cur,s,false)+pcard(s,click(s),ph,K)});
+return'<li'+(n.ad?' class="ad"':'')+'><div class="cp">'+row+'</div>'+(h?'<ul>'+h+'</ul>':'')+'</li>'}
+var np=function(m){return!m.fa&&!m.mo},out='';
+M.filter(function(m){return np(m)&&S(m).every(np)}).forEach(function(m){if(!seen[m.id])out+='<ul>'+node(m)+'</ul>'});
 M.forEach(function(m){if(!seen[m.id])out+='<ul>'+node(m)+'</ul>'});return out}
-
+let ME=0;
 function tree(){if(!S.members.length)return'<div class="card mut">Belum ada anggota. Tekan + Tambah anggota di atas untuk memulai pohon keluarga.</div>';
-return'<div class="trw"><div class="trt">KELUARGA SAYA</div><div class="tr">'+treeHTML(S.members,by,function(m){return'onclick="memberSheet('+m.id+')"'},function(m){return'📞 '+esc(m.hp)})+'</div></div><div class="mut" style="margin-top:12px">Ketuk kartu untuk mengubah atau menambah anak, pasangan, dan orang tua. Garis putus-putus menandai yang sudah berpulang.</div>'}
+const K=ME?kin(S.members,by,ME):null;
+const sel=`<div class="mut" style="margin:0 0 6px">Tampilkan hubungan terhadap:</div><select id="me" onchange="ME=Number(this.value)||0;route()"><option value="">(tanpa label)</option>${S.members.map(m=>`<option value="${m.id}" ${m.id==ME?'selected':''}>${esc(m.name)}</option>`).join('')}</select>`;
+return sel+'<div class="trw" style="margin-top:12px"><div class="trt">KELUARGA SAYA</div><div class="tr">'+treeHTML(S.members,by,function(m){return'onclick="memberSheet('+m.id+')"'},function(m){return waTree(m)},K)+'</div></div><div class="mut" style="margin-top:12px">Ketuk kartu untuk mengubah atau menambah anggota. Bingkai putus-putus = sudah berpulang. Garis putus-putus = pasangan sebelumnya. Garis titik-titik = anak angkat. Label hubungan adalah perkiraan dari data yang diisi.</div>'}
 
 function family(){return`<h1>Keluarga</h1><button class="btn" onclick="memForm(0)">+ Tambah anggota</button><div class="chips"><button class="chip ${FV=='list'?'on':''}" onclick="FV='list';route()">Daftar</button><button class="chip ${FV=='tree'?'on':''}" onclick="FV='tree';route()">Pohon keluarga</button></div>
-${FV=='tree'?tree():(S.members.length?S.members.map(m=>`<button class="item" onclick="memberSheet(${m.id})"><span class="ic">${m.dd?'🕊️':'👤'}</span><div><b>${esc(m.name)}</b><span class="mut">${esc(life(m))}${m.hp?' · 📞 '+esc(m.hp):''}</span></div></button>`).join(''):'<div class="card mut">Belum ada anggota.</div>')}<button class="btn" onclick="memForm(0)">+ Tambah anggota</button>`}
+${FV=='tree'?tree():(S.members.length?S.members.map(m=>`<div class="item" onclick="memberSheet(${m.id})" style="cursor:pointer"><span class="ic">${m.dd?'🕊️':'👤'}</span><div><b>${esc(m.name)}</b><span class="mut">${esc(life(m))}</span>${m.hp?'<span class="mut">'+waLinks(m)+'</span>':''}</div></div>`).join(''):'<div class="card mut">Belum ada anggota.</div>')}<button class="btn" onclick="memForm(0)">+ Tambah anggota</button>`}
 function settings(){const pend=S.docs.filter(d=>!d.ids.b).length;return`<h1>Atur</h1><div class="mut">Akun, kuota, dan cadangan</div>
 <h2>Akun Google</h2>${qrow('a','Drive utama')}<button class="btn" onclick="connect('a',${T.a?1:0})">${T.a?'Ganti akun utama':'Hubungkan Drive utama'}</button>${qrow('b','Drive cadangan')}<button class="btn" onclick="connect('b',${T.b?1:0})">${T.b?'Ganti akun cadangan':'Hubungkan Drive cadangan'}</button>
 <div class="mut" style="margin-top:8px">Sesi login habis sekitar 1 jam dan hilang saat halaman dimuat ulang. Hubungkan lagi saat dibutuhkan. Pakai dua akun yang berbeda.</div>
@@ -279,14 +325,14 @@ async function delDoc(id){const d=S.docs.find(x=>x.id==id);if(!confirm('Hapus do
 S.docs=S.docs.filter(x=>x.id!=id);touch();closeSheet();route();toast(miss?'Dihapus. Salinan di akun yang tidak terhubung masih ada di Drive-nya.':'Dokumen dihapus.')}
 function memForm(id,pre){CHILDOF=(pre&&pre.childOf)||0;const m=id?by(id):(pre||{}),opt=k=>'<option value="">-</option>'+S.members.filter(x=>x.id!=id).map(x=>`<option value="${x.id}" ${m[k]==x.id?'selected':''}>${esc(x.name)}</option>`).join('');
 sheet(`<h2 style="margin-top:0">${id?'Ubah':'Tambah'} anggota</h2><label for="m1">Nama</label><input id="m1" value="${esc(m.name||'')}"><label for="m2">Email Google (untuk akses folder)</label><input id="m2" type="email" value="${esc(m.email||'')}"><label for="m2b">Nomor HP/WhatsApp (opsional)</label><input id="m2b" type="tel" value="${esc(m.hp||'')}" placeholder="mis. 0812xxxxxxxx"><label for="m9">Jenis kelamin</label><select id="m9"><option value="">-</option><option value="L" ${m.g=='L'?'selected':''}>Laki-laki</option><option value="P" ${m.g=='P'?'selected':''}>Perempuan</option></select><label for="m3">Tanggal lahir</label><input id="m3" type="date" value="${m.bd||''}"><label for="m4">Tanggal wafat (kosongkan jika masih hidup)</label><input id="m4" type="date" value="${m.dd||''}">
-<label for="m5">Ayah</label><select id="m5">${opt('fa')}</select><label for="m6">Ibu</label><select id="m6">${opt('mo')}</select><label for="m7">Pasangan</label><select id="m7">${opt('sp')}</select><label for="m8">Akses ke seluruh arsip</label><select id="m8"><option value="">Tidak ada</option><option value="reader" ${m.all=='reader'?'selected':''}>Hanya lihat</option><option value="writer" ${m.all=='writer'?'selected':''}>Lihat dan ubah</option></select><div class="mut">Hanya untuk orang yang sangat dipercaya, misalnya akses darurat. Berlaku di Drive utama dan cadangan, dan butuh email Google.</div><button class="btn" onclick="saveMem(${id||0})">Simpan</button>${id?`<button class="btn alt" onclick="delMem(${id})">Hapus anggota</button>`:''}<button class="btn alt" onclick="closeSheet()">Batal</button>`)}
+<label for="m5">Ayah</label><select id="m5">${opt('fa')}</select><label for="m6">Ibu</label><select id="m6">${opt('mo')}</select><label for="m7">Pasangan</label><select id="m7">${opt('sp')}</select><label>Pasangan lain / sebelumnya (mantan, almarhum)</label><div class="chk">${S.members.filter(x=>x.id!=id).map(x=>`<label><input type="checkbox" class="mx" value="${x.id}" ${(m.ex||[]).includes(x.id)?'checked':''}> ${esc(x.name)}</label>`).join('')||'<span class="mut">Belum ada anggota lain.</span>'}</div><label style="margin-top:10px"><input type="checkbox" id="m10" ${m.ad?'checked':''} style="width:auto;margin:0 8px 0 0">Anak angkat</label><label for="m8">Akses ke seluruh arsip</label><select id="m8"><option value="">Tidak ada</option><option value="reader" ${m.all=='reader'?'selected':''}>Hanya lihat</option><option value="writer" ${m.all=='writer'?'selected':''}>Lihat dan ubah</option></select><div class="mut">Hanya untuk orang yang sangat dipercaya, misalnya akses darurat. Berlaku di Drive utama dan cadangan, dan butuh email Google.</div><button class="btn" onclick="saveMem(${id||0})">Simpan</button>${id?`<button class="btn alt" onclick="delMem(${id})">Hapus anggota</button>`:''}<button class="btn alt" onclick="closeSheet()">Batal</button>`)}
 function saveMem(id){const n=$('#m1').value.trim();if(!n)return toast('Isi nama dulu.');const v=k=>+$(k).value||0,bd=$('#m3').value,dd=$('#m4').value;if(bd&&dd&&dd<bd)return toast('Tanggal wafat tidak boleh sebelum tanggal lahir.');
-const m=id?by(id):{id:Date.now()},pa=m.all||'';Object.assign(m,{name:n,email:$('#m2').value.trim(),hp:$('#m2b').value.trim(),g:$('#m9').value,all:$('#m8').value,bd,dd,fa:v('#m5'),mo:v('#m6'),sp:v('#m7')});if(!id){S.members.push(m);if(CHILDOF){const c=by(CHILDOF);if(c){if(m.g=='P'){if(!c.mo)c.mo=m.id;else if(!c.fa)c.fa=m.id}else{if(!c.fa)c.fa=m.id;else if(!c.mo)c.mo=m.id}}}}
-S.members.forEach(x=>{if(x.id!=m.id){if(m.sp==x.id)x.sp=m.id;else if(x.sp==m.id)x.sp=0}});touch();closeSheet();route();if(m.all||pa)applyAll()}
-function delMem(id){if(S.docs.some(d=>d.member==id))return toast('Anggota ini masih punya dokumen. Pindahkan atau hapus dokumennya dulu.');if(!confirm('Hapus anggota ini?'))return;const had=(by(id)||{}).all;S.members=S.members.filter(m=>m.id!=id);S.members.forEach(m=>{['fa','mo','sp'].forEach(k=>{if(m[k]==id)m[k]=0})});Object.values(S.sub||{}).forEach(a=>a.forEach(s=>s.who=s.who.filter(i=>i!=id)));touch();closeSheet();route();if(had)applyAll()}
+const m=id?by(id):{id:Date.now()},pa=m.all||'';Object.assign(m,{name:n,email:$('#m2').value.trim(),hp:$('#m2b').value.trim(),g:$('#m9').value,all:$('#m8').value,bd,dd,fa:v('#m5'),mo:v('#m6'),sp:v('#m7'),ex:[...document.querySelectorAll('.mx:checked')].map(x=>+x.value),ad:$('#m10').checked});m.ex=m.ex.filter(i=>i!=m.sp&&i!=m.id);if(!id){S.members.push(m);if(CHILDOF){const c=by(CHILDOF);if(c){if(m.g=='P'){if(!c.mo)c.mo=m.id;else if(!c.fa)c.fa=m.id}else{if(!c.fa)c.fa=m.id;else if(!c.mo)c.mo=m.id}}}}
+S.members.forEach(x=>{if(x.id!=m.id){if(m.sp==x.id)x.sp=m.id;else if(x.sp==m.id)x.sp=0;x.ex=(x.ex||[]).filter(i=>i!=m.id);if(m.ex.includes(x.id))x.ex.push(m.id)}});touch();closeSheet();route();if(m.all||pa)applyAll()}
+function delMem(id){if(S.docs.some(d=>d.member==id))return toast('Anggota ini masih punya dokumen. Pindahkan atau hapus dokumennya dulu.');if(!confirm('Hapus anggota ini?'))return;const had=(by(id)||{}).all;S.members=S.members.filter(m=>m.id!=id);S.members.forEach(m=>{['fa','mo','sp'].forEach(k=>{if(m[k]==id)m[k]=0});m.ex=(m.ex||[]).filter(i=>i!=id)});Object.values(S.sub||{}).forEach(a=>a.forEach(s=>s.who=s.who.filter(i=>i!=id)));touch();closeSheet();route();if(had)applyAll()}
 function memberSheet(id){const m=by(id);if(!m)return;const mine=S.docs.filter(d=>d.member==id),acc=[];Object.keys(S.sub||{}).forEach(c=>S.sub[c].forEach(s=>{if(s.who.includes(id))acc.push(cat(c)[1]+' / '+s.n)}));
 const rel=[m.fa&&'Ayah: '+mem(m.fa),m.mo&&'Ibu: '+mem(m.mo),m.sp&&'Pasangan: '+mem(m.sp)].filter(Boolean).join(' · ');
-sheet(`<h2 style="margin-top:0">${esc(m.name)}</h2><div class="mut">${esc(life(m))}</div><div class="mut">${esc(m.email||'Email Google belum diisi')}</div>${m.hp?`<div style="display:flex;gap:8px"><a class="btn alt" href="tel:+${wa(m.hp)}">📞 Telepon</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${wa(m.hp)}">WhatsApp</a></div>`:''}${rel?`<div class="mut">${esc(rel)}</div>`:''}<h2>Dokumen (${mine.length})</h2>${mine.length?mine.map(docItem).join(''):'<div class="mut">Belum ada dokumen.</div>'}<h2>Akses subfolder</h2><div class="mut">${acc.length?acc.map(esc).join(', '):'Belum diberi akses ke subfolder mana pun.'}</div>${m.hp&&m.all&&S.fid.a[ROOT]?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${wa(m.hp)}?text=${encodeURIComponent('Tautan arsip keluarga: https://drive.google.com/drive/folders/'+S.fid.a[ROOT])}">Kirim tautan arsip via WhatsApp</a>`:''}<button class="btn alt" onclick="memForm(0,{${m.g=='P'?'mo':'fa'}:${id},${m.g=='P'?'fa':'mo'}:${m.sp||0}})">+ Tambah anak</button><button class="btn alt" onclick="memForm(0,{sp:${id}})">+ Tambah pasangan</button><button class="btn alt" onclick="memForm(0,{childOf:${id}})">+ Tambah orang tua</button><button class="btn alt" onclick="memForm(${id})">Ubah data</button><button class="btn" onclick="closeSheet()">Tutup</button>`)}
+sheet(`<h2 style="margin-top:0">${esc(m.name)}</h2><div class="mut">${esc(life(m))}</div><div class="mut">${esc(m.email||'Email Google belum diisi')}</div>${m.hp?`<div style="display:flex;gap:8px"><a class="btn alt" href="tel:+${wa(m.hp)}">📞 Telepon</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${wa(m.hp)}">WhatsApp</a></div>`:''}${rel?`<div class="mut">${esc(rel)}</div>`:''}<h2>Dokumen (${mine.length})</h2>${mine.length?mine.map(docItem).join(''):'<div class="mut">Belum ada dokumen.</div>'}<h2>Akses subfolder</h2><div class="mut">${acc.length?acc.map(esc).join(', '):'Belum diberi akses ke subfolder mana pun.'}</div>${m.hp&&m.all&&S.fid.a[ROOT]?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${wa(m.hp)}?text=${encodeURIComponent('Tautan arsip keluarga: https://drive.google.com/drive/folders/'+S.fid.a[ROOT])}">Kirim tautan arsip via WhatsApp</a>`:''}<button class="btn alt" onclick="memForm(0,{${m.g=='P'?'mo':'fa'}:${id},${m.g=='P'?'fa':'mo'}:${m.sp||0}})">+ Tambah anak</button><button class="btn alt" onclick="memForm(0,{sp:${id}})">+ Tambah pasangan</button><button class="btn alt" onclick="memForm(0,{ex:[${id}]})">+ Pasangan lain / sebelumnya</button><button class="btn alt" onclick="memForm(0,{childOf:${id}})">+ Tambah orang tua</button><button class="btn alt" onclick="memForm(${id})">Ubah data</button><button class="btn" onclick="closeSheet()">Tutup</button>`)}
 function route(keep){if(!CID){$('#app').innerHTML=setup();nav('');return}const h=(location.hash||'#home').slice(1),[v,f]=h.split(':'),a=$('#app'),hq=keep&&$('#q'),pos=hq?$('#q').selectionStart:0;
 a.innerHTML=v=='docs'?docs(f):v=='family'?family():v=='set'?settings():home();nav(['docs','family','set'].includes(v)?v:'home');if(hq){const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}else window.scrollTo(0,0)}
 addEventListener('hashchange',()=>route());addEventListener('online',()=>route());addEventListener('offline',()=>route());route();
