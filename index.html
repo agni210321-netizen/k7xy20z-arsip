@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--bg:#000;--card:#0c0a0b;--tx:#fbeff4;--mut:#b99aa9;--ac:#f7a8c9;--on:#1a0a12;--bd:#2e1a24;--warn:#ffb86b;--bad:#ff8a8a;--ok:#7be0a6;color-scheme:dark}
+:root{--bg:#000;--card:#0b0f0e;--tx:#ecf6f3;--mut:#9db5ae;--ac:#2dd4a7;--on:#04211a;--bd:#1c2a26;--warn:#ffb86b;--bad:#ff8a8a;--ok:#7be0a6;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
 #app{max-width:560px;margin:0 auto;padding:18px 16px 120px}
 h1{font-size:26px;font-weight:800;margin:0 0 2px}h2{font-size:17px;font-weight:800;margin:22px 0 10px}
@@ -13,7 +13,7 @@ h1{font-size:26px;font-weight:800;margin:0 0 2px}h2{font-size:17px;font-weight:8
 .hero{background:var(--ac);color:var(--on);border-radius:22px;padding:18px;margin-top:14px}.hero b{font-size:40px;font-weight:800;line-height:1}
 .row{display:flex;gap:18px;margin-top:10px}.row div{font-size:13px}.row strong{display:block;font-size:22px}
 .warn{border:1px solid var(--warn);color:var(--tx);border-radius:14px;padding:12px;margin-top:12px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .cat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 2px;text-align:center;font:inherit;color:inherit;cursor:pointer}
 .cat span{display:block;font-size:24px}.cat b{display:block;font-size:11px;font-weight:600;margin-top:2px}.cat i{font-style:normal;font-size:11px;color:var(--mut)}
 .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:8px;font:inherit;color:inherit;cursor:pointer}
@@ -60,43 +60,49 @@ label{font-size:13px;font-weight:600;display:block;margin-top:10px}
 #app{padding-bottom:130px}
 .hd{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .hd .lg{width:54px;height:54px;border-radius:17px;background:var(--ac);display:grid;place-items:center;flex:none}
-.hd .lg svg{width:27px;height:27px;stroke:#1a0a12;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hd .lg svg{width:27px;height:27px;stroke:#04211a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hd h1{font-size:27px;line-height:1.1;margin:0}.hd .mut{font-size:13px;margin-top:2px}
-.hd .av{margin-left:auto;width:50px;height:50px;border-radius:50%;background:#d6336c;color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px;flex:none}
+.hd .av{margin-left:auto;width:50px;height:50px;border-radius:50%;background:#0c7f67;color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px;flex:none}
 h2{font-size:22px;font-weight:800;margin:28px 0 14px}
 .warn{background:#2b2110;border:0;color:#ffb86b;border-radius:18px;padding:14px 16px;font-weight:600;font-size:14px;line-height:1.45;margin:0 0 12px}
 .warn .btn{margin-top:10px;font-size:14px}
-.hero{background:linear-gradient(135deg,#c2557f,#6e2547);color:#fff;border-radius:28px;padding:22px 20px 20px;position:relative;overflow:hidden;margin:0 0 14px}
-.hero::after{content:'';position:absolute;right:-70px;top:-60px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero{background:linear-gradient(135deg,#2ee0ad,#12a583);color:#04211a;border-radius:28px;padding:22px 20px 20px;position:relative;overflow:hidden;margin:0 0 14px}
+.hero::after{content:'';position:absolute;right:-70px;top:-60px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.2)}
 .hero>*{position:relative;z-index:1}
-.hero>div:first-child{font-size:15px;color:rgba(255,255,255,.9)}
-.hero b{font-size:58px;font-weight:800;line-height:1.05;display:block;margin:4px 0 6px;color:#fff}
-.row{gap:22px;margin-top:16px}.row strong{font-size:30px;font-weight:800;color:#fff}.row div{font-size:14px;color:rgba(255,255,255,.9)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{font:inherit;color:inherit;cursor:pointer;text-align:center}.cat i{font-style:normal}
-.cat{background:#120d10;border:1px solid #2a1a22;border-radius:22px;padding:16px 4px 14px;min-height:114px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hero>div:first-child{font-size:15px;color:#04211a}
+.hero b{font-size:58px;font-weight:800;line-height:1.05;display:block;margin:4px 0 6px;color:#04211a}
+.row{gap:22px;margin-top:16px}.row strong{font-size:30px;font-weight:800;color:#04211a}.row div{font-size:14px;color:#04211a}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cat{font:inherit;color:inherit;cursor:pointer;text-align:center}.cat i{font-style:normal}
+.cat{background:#0f1513;border:1px solid #1f2e29;border-radius:22px;padding:16px 4px 14px;min-height:114px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .cat span{font-size:34px;line-height:1.1}.cat b{font-size:13px;font-weight:700;margin-top:2px}.cat i{font-size:13px}
-.item{background:#120d10;border:1px solid #2a1a22;border-radius:22px;padding:14px;gap:14px;margin-bottom:10px;width:100%}
-.ic{width:66px;height:66px;border-radius:16px;background:#f4eaf0;display:grid;place-items:center;font-size:34px;flex:none}
+.item{background:#0f1513;border:1px solid #1f2e29;border-radius:22px;padding:14px;gap:14px;margin-bottom:10px;width:100%}
+.ic{width:66px;height:66px;border-radius:16px;background:#e6f6f1;display:grid;place-items:center;font-size:34px;flex:none}
 .item b{font-size:17px;font-weight:800}.item .mut{display:block;margin-top:3px;font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0b090a;border-top:1px solid #1d1217;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#090c0b;border-top:1px solid #16211e;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}
 nav>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center}
 nav>div>div{display:block;max-width:none;margin:0;grid-template-columns:none}
 nav a{font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px;text-decoration:none;cursor:pointer}
 nav a.on{color:var(--ac)}
 nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fab{width:64px;height:64px;border-radius:20px;background:var(--ac);color:#1a0a12;font-size:34px;line-height:1;margin:-32px auto 0;box-shadow:0 8px 24px rgba(247,168,201,.35);border:0;cursor:pointer;display:block}
+.fab{width:64px;height:64px;border-radius:20px;background:var(--ac);color:#04211a;font-size:34px;line-height:1;margin:-32px auto 0;box-shadow:0 8px 24px rgba(45,212,167,.35);border:0;cursor:pointer;display:block}
 .pvc{width:100%;border-radius:12px;background:#fff;display:block}
 .pvn{display:flex;gap:8px;margin-top:6px}
-.pvt{white-space:pre-wrap;word-break:break-word;background:#0b090a;border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:12px;max-height:300px;overflow:auto;margin:0}
+.pvt{white-space:pre-wrap;word-break:break-word;background:#090c0b;border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:12px;max-height:300px;overflow:auto;margin:0}
 .ovl{position:fixed;inset:0;background:#000c;z-index:20;align-items:flex-end;justify-content:center}
 .ovl .sh{background:var(--card);border:1px solid var(--bd);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
 .lk.xs{border-top-style:dashed}
 .tr li.ad::before,.tr li.ad::after{border-top-style:dotted;border-left-style:dotted}
-.pr{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#d6336c;border-radius:8px;padding:1px 7px;margin-top:3px}
+.pr{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#0c7f67;border-radius:8px;padding:1px 7px;margin-top:3px}
 .pl{color:#4ade80;text-decoration:none;font-weight:700}.wab{display:inline-block;background:#25d366;color:#fff;border-radius:10px;padding:2px 8px;font-size:10.5px;font-weight:700;margin-top:3px}
 .trw .pl{color:#157a44}
 .chk label{display:block;margin-top:6px;font-size:14px;font-weight:400}
 .chk input{width:auto;margin:0 8px 0 0}
+.catw{position:relative;min-width:0;display:flex;flex-direction:column}.catw .cat{width:100%;flex:1}
+.cx{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#ff6b6b;color:#fff;font-weight:800;cursor:pointer;z-index:2}
+.top2{display:flex;justify-content:space-between;align-items:center}.top2 h2{margin:28px 0 14px}
+.cm{display:flex;gap:3px;margin-top:6px}
+.cm button{flex:1;min-width:0;height:28px;padding:0;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;cursor:pointer}
+.cm button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 .fam{--w:88px;background:#fff;color:#222;border-radius:18px;padding:18px 10px 26px;overflow-x:auto}
@@ -122,12 +128,13 @@ nav a svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;
 <div id="app"></div><div id="sheet"><div id="sb"></div></div><div id="toast"></div><nav><div id="nav"></div></nav>
 <script src="config.js"></script>
 <script>
-const VER='10';
+const VER='12';
 const CFG=(typeof CLIENT_ID!=='undefined'&&String(CLIENT_ID).indexOf('PASTE')<0)?CLIENT_ID:'';
 const SC='https://www.googleapis.com/auth/drive',ROOT='Arsip Keluarga',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CATS=[['ktp','KTP','🪪'],['kk','Kartu Keluarga','👨‍👩‍👧'],['akta','Akta','📜'],['ijazah','Ijazah','🎓'],['paspor','Paspor','🛂'],['sertifikat','Sertifikat','📄'],['foto','Foto Formal','📸'],['lainnya','Lainnya','🗂️']];
+const DEFC=[['ktp','KTP','🪪'],['kk','Kartu Keluarga','👨‍👩‍👧'],['akta','Akta','📜'],['ijazah','Ijazah','🎓'],['paspor','Paspor','🛂'],['sim','SIM','🚗'],['stnk','STNK','📄'],['bpjs','BPJS','🏥'],['asuransi','Asuransi','🛡️'],['sertifikat','Sertifikat','📑'],['piagam','Piagam','🏅'],['foto','Foto Formal','📸'],['lainnya','Lainnya','📁']];
+let CATS=DEFC;
 const cat=k=>CATS.find(c=>c[0]==k)||CATS[CATS.length-1];
 const SEED=()=>({t:0,members:[],docs:[],sub:{ijazah:['SD','SMP','SMA','S1'].map(n=>({n,who:[]})),lainnya:[]},fid:{a:{},b:{}},acc:{}});
 let S=SEED();try{const r=localStorage.getItem('ak2');if(r)S=Object.assign(SEED(),JSON.parse(r))}catch(e){}
@@ -175,7 +182,7 @@ for(const k of['a','b']){if(!T[k])continue;const id=await fold(k,ROOT);const cur
 for(const p of cur){if(p.role=='owner'||!p.emailAddress)continue;const w=want.find(x=>x.e==p.emailAddress.toLowerCase());if(!w)await g(k,'files/'+id+'/permissions/'+p.id,{method:'DELETE'});else if(w.r!=p.role)await g(k,'files/'+id+'/permissions/'+p.id,jpost({role:w.r},'PATCH'))}
 for(const w of want)if(!cur.some(p=>(p.emailAddress||'').toLowerCase()==w.e))await g(k,'files/'+id+'/permissions?sendNotificationEmail=false',jpost({role:w.r,type:'user',emailAddress:w.e}))}}
 async function applyAll(){if(!T.a)return toast('Akses seluruh arsip tersimpan, tetapi baru diterapkan ke Drive setelah Drive utama terhubung dan Anda menyimpan anggota itu lagi.');try{await shareAll();toast('Akses seluruh arsip diperbarui di Drive.')}catch(e){toast('Gagal mengatur akses arsip: '+e.message)}}
-async function sync(){if(!T.a||!T.b)return toast('Hubungkan kedua akun dulu.');let n=0,f=0;for(const d of S.docs){if(d.ids.b||!d.ids.a)continue;try{const bl=await(await g('a','files/'+d.ids.a+'?alt=media')).blob();d.ids.b=await up('b',await fold('b',pathOf(d.cat,d.sub)),nm(d),new Blob([bl],{type:d.type}));n++}catch(e){f++}}
+async function sync(){if(!T.a||!T.b)return toast('Hubungkan kedua akun dulu.');let n=0,f=0;for(const d of S.docs){if(d.mvb&&d.ids.b){try{await reparent('b',d.ids.b,pathOf(d.cat,d.sub));delete d.mvb}catch(e){f++}}}for(const d of S.docs){if(d.ids.b||!d.ids.a)continue;try{const bl=await(await g('a','files/'+d.ids.a+'?alt=media')).blob();d.ids.b=await up('b',await fold('b',pathOf(d.cat,d.sub)),nm(d),new Blob([bl],{type:d.type}));n++}catch(e){f++}}
 touch();await pushMeta();await refQ('b');route();toast(n+' file disalin ke cadangan'+(f?', '+f+' gagal':'')+'.')}
 
 /* ---------- Tampilan ---------- */
@@ -192,7 +199,7 @@ return`<div class="hd"><div class="lg">${FOLDER}</div><div><h1>Arsip Keluarga</h
 ${navigator.onLine?'':'<div class="warn">⚠️ Mode offline: menampilkan data terakhir yang tersimpan di perangkat ini. Login Drive, unggah, dan unduh butuh internet.</div>'}${T.a&&T.b?'':`<div class="warn">⚠️ Drive belum terhubung di sesi ini. Ketuk tombol di bawah untuk masuk.${T.a?'':`<button class="btn" onclick="connect('a')">Hubungkan Drive utama</button>`}${T.b?'':`<button class="btn alt" onclick="connect('b')">Hubungkan Drive cadangan</button>`}</div>`}
 <div class="hero"><div>Total dokumen tersimpan</div><b>${S.docs.length}</b><div class="row"><div><strong>${S.members.length}</strong>anggota</div><div><strong>${soon.length}</strong>perlu diperbarui</div><div><strong>${pend}</strong>belum tercadang</div></div></div>
 ${qrow('a','Drive utama')}${qrow('b','Drive cadangan')}
-<h2>Kategori</h2><div class="grid">${CATS.map(c=>`<button class="cat" onclick="location.hash='docs:${c[0]}'"><span>${c[2]}</span><b>${c[1]}</b><i>${S.docs.filter(d=>d.cat==c[0]).length} dok</i></button>`).join('')}</div>
+<div class="top2"><h2>Kategori</h2><button class="chip" onclick="CATEDIT=!CATEDIT;route()">${CATEDIT?'Selesai':'Kelola'}</button></div><div class="grid">${catTiles()}</div>
 <h2>⏰ Segera kedaluwarsa</h2>${soon.length?soon.map(docItem).join(''):'<div class="card mut">Belum ada. Isi tanggal berlaku saat menambah dokumen agar muncul di sini.</div>'}`}
 
 function docs(f){const q=($('#q')||{}).value||'',sb=f?subs(f):[];if(SUBF&&!sb.some(s=>s.n==SUBF))SUBF='';const ci=sb.findIndex(x=>x.n==SUBF),cur=sb[ci];
@@ -315,7 +322,7 @@ function prevLocal(){var f=$('#a5').files[0],el=$('#pvu');if(!f){el.innerHTML=''
 el.innerHTML='<div class="mut" style="margin-top:8px">Pratinjau sebelum diunggah: '+esc(f.name)+' · '+(f.size/1048576).toFixed(1)+' MB</div><div id="pvb" style="margin-top:8px"></div>';
 pvRender($('#pvb'),f,f.name).catch(function(e){var b=$('#pvb');if(b)b.innerHTML='<div class="card mut">'+esc(e.message)+'</div>'})}
 async function detail(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const e=exp(d);sheet(`<h2 style="margin-top:0">${esc(d.title)}</h2><div class="mut">${cat(d.cat)[1]}${d.sub?' / '+esc(d.sub):''} · ${esc(mem(d.member))} · ${fmt(d.size||0)}</div><div class="tag ${e[1]}" style="margin:6px 0">${e[0]}</div><div class="mut">Drive utama: ${d.ids.a?'✓':'✗'} · Drive cadangan: ${d.ids.b?'✓':'belum'}</div><div id="pv"></div>
-${d.ids.a?`<a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${d.ids.a}/view">Buka di Drive utama</a>`:''}<button class="btn" onclick="dl(${id})">Unduh file</button><button class="btn alt" onclick="delDoc(${id})">Hapus dokumen</button><button class="btn" onclick="closeSheet()">Tutup</button>`);
+${d.ids.a?`<a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${d.ids.a}/view">Buka di Drive utama</a>`:''}<button class="btn alt" onclick="moveSheet(${id})">Pindah kategori</button><button class="btn" onclick="dl(${id})">Unduh file</button><button class="btn alt" onclick="delDoc(${id})">Hapus dokumen</button><button class="btn" onclick="closeSheet()">Tutup</button>`);
 const k=T.a&&d.ids.a?'a':(T.b&&d.ids.b?'b':''),el=$('#pv');if(!el)return;if(!k){el.innerHTML='<div class="card mut" style="margin:10px 0">Hubungkan Drive untuk melihat pratinjau.</div>';return}
 el.innerHTML='<div class="mut" style="margin:10px 0">Memuat pratinjau...</div>';
 try{const bl=await(await g(k,'files/'+d.ids[k]+'?alt=media')).blob(),t=$('#pv');if(!t)return;t.style.margin='10px 0';await pvRender(t,bl,nm(d))}catch(x){const t=$('#pv');if(t)t.innerHTML='<div class="card mut">Pratinjau gagal dimuat: '+esc(x.message)+'</div>'}}
@@ -333,7 +340,27 @@ function delMem(id){if(S.docs.some(d=>d.member==id))return toast('Anggota ini ma
 function memberSheet(id){const m=by(id);if(!m)return;const mine=S.docs.filter(d=>d.member==id),acc=[];Object.keys(S.sub||{}).forEach(c=>S.sub[c].forEach(s=>{if(s.who.includes(id))acc.push(cat(c)[1]+' / '+s.n)}));
 const rel=[m.fa&&'Ayah: '+mem(m.fa),m.mo&&'Ibu: '+mem(m.mo),m.sp&&'Pasangan: '+mem(m.sp)].filter(Boolean).join(' · ');
 sheet(`<h2 style="margin-top:0">${esc(m.name)}</h2><div class="mut">${esc(life(m))}</div><div class="mut">${esc(m.email||'Email Google belum diisi')}</div>${m.hp?`<div style="display:flex;gap:8px"><a class="btn alt" href="tel:+${wa(m.hp)}">📞 Telepon</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${wa(m.hp)}">WhatsApp</a></div>`:''}${rel?`<div class="mut">${esc(rel)}</div>`:''}<h2>Dokumen (${mine.length})</h2>${mine.length?mine.map(docItem).join(''):'<div class="mut">Belum ada dokumen.</div>'}<h2>Akses subfolder</h2><div class="mut">${acc.length?acc.map(esc).join(', '):'Belum diberi akses ke subfolder mana pun.'}</div>${m.hp&&m.all&&S.fid.a[ROOT]?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${wa(m.hp)}?text=${encodeURIComponent('Tautan arsip keluarga: https://drive.google.com/drive/folders/'+S.fid.a[ROOT])}">Kirim tautan arsip via WhatsApp</a>`:''}<button class="btn alt" onclick="memForm(0,{${m.g=='P'?'mo':'fa'}:${id},${m.g=='P'?'fa':'mo'}:${m.sp||0}})">+ Tambah anak</button><button class="btn alt" onclick="memForm(0,{sp:${id}})">+ Tambah pasangan</button><button class="btn alt" onclick="memForm(0,{ex:[${id}]})">+ Pasangan lain / sebelumnya</button><button class="btn alt" onclick="memForm(0,{childOf:${id}})">+ Tambah orang tua</button><button class="btn alt" onclick="memForm(${id})">Ubah data</button><button class="btn" onclick="closeSheet()">Tutup</button>`)}
-function route(keep){if(!CID){$('#app').innerHTML=setup();nav('');return}const h=(location.hash||'#home').slice(1),[v,f]=h.split(':'),a=$('#app'),hq=keep&&$('#q'),pos=hq?$('#q').selectionStart:0;
+let CATEDIT=false;
+const QE=['🏠','🚗','💼','🏥','🎓','🧾','💳','🏦','📱','🐾','✈️','📦'];
+function mat(){if(!S.cats)S.cats=DEFC.map(c=>({k:c[0],n:c[1],e:c[2]}))}
+function applyCats(){CATS=(S.cats&&S.cats.length?S.cats:DEFC.map(c=>({k:c[0],n:c[1],e:c[2]}))).map(c=>[c.k,c.n,c.e])}
+function catTiles(){const h=CATS.map((c,i)=>`<div class="catw"><button class="cat" onclick="location.hash='docs:${c[0]}'"><span>${c[2]}</span><b>${esc(c[1])}</b><i>${S.docs.filter(d=>d.cat==c[0]).length} dok</i></button>${CATEDIT&&c[0]!='lainnya'?`<button class="cx" onclick="delCat('${c[0]}')" aria-label="Hapus kategori">✕</button>`:''}${CATEDIT?`<div class="cm"><button onclick="moveCat('${c[0]}',-1)" ${i==0?'disabled':''} aria-label="Geser ke depan">◀</button><button onclick="icoCat('${c[0]}')" aria-label="Ubah ikon">✎</button><button onclick="moveCat('${c[0]}',1)" ${i==CATS.length-1?'disabled':''} aria-label="Geser ke belakang">▶</button></div>`:''}</div>`).join('');return h+`<div class="catw"><button class="cat" onclick="catSheet()"><span>＋</span><b>Kategori baru</b><i>&nbsp;</i></button></div>`}
+function qpick(){return`<div class="chips">${QE.map(e=>`<button class="chip" onclick="$('#c2').value='${e}'">${e}</button>`).join('')}</div>`}
+function catSheet(){sheet(`<h2 style="margin-top:0">Kategori baru</h2><label for="c1">Nama kategori</label><input id="c1" placeholder="mis. Pajak, Tanah, Hewan"><label for="c2">Ikon (emoji)</label><input id="c2" value="📁" maxlength="4">${qpick()}<button class="btn" onclick="saveCat()">Simpan kategori</button><button class="btn alt" onclick="closeSheet()">Batal</button>`)}
+function saveCat(){const n=$('#c1').value.trim().replace(/[\/\\]/g,'-');if(!n)return toast('Isi nama kategori dulu.');if(CATS.some(c=>c[1].toLowerCase()==n.toLowerCase()))return toast('Nama kategori sudah ada.');mat();let k=n.toLowerCase().replace(/[^a-z0-9]+/g,'')||'kat';if(!/^[a-z]/.test(k))k='k'+k;while(S.cats.some(c=>c.k==k))k+=Math.floor(Math.random()*10);S.cats.push({k,n,e:($('#c2').value.trim()||'📁').slice(0,8)});touch();closeSheet();route();toast('Kategori ditambah.')}
+function icoCat(k){const c=CATS.find(x=>x[0]==k);if(!c)return;sheet(`<h2 style="margin-top:0">Ubah ikon: ${esc(c[1])}</h2><label for="c2">Ikon (emoji)</label><input id="c2" value="${esc(c[2])}" maxlength="4">${qpick()}<button class="btn" onclick="saveIco('${k}')">Simpan ikon</button><button class="btn alt" onclick="closeSheet()">Batal</button>`)}
+function saveIco(k){const e=$('#c2').value.trim();if(!e)return toast('Isi ikon dulu.');mat();S.cats.forEach(c=>{if(c.k==k)c.e=e.slice(0,8)});touch();closeSheet();route();toast('Ikon diubah.')}
+function moveCat(k,d){mat();const i=S.cats.findIndex(c=>c.k==k),j=i+d;if(i<0||j<0||j>=S.cats.length)return;[S.cats[i],S.cats[j]]=[S.cats[j],S.cats[i]];touch();route()}
+function delCat(k){if(k=='lainnya')return;if(S.docs.some(d=>d.cat==k))return toast('Kategori masih berisi dokumen. Pindahkan atau hapus dokumennya dulu.');if(!confirm('Hapus kategori ini?'))return;mat();S.cats=S.cats.filter(c=>c.k!=k);if(S.sub)delete S.sub[k];touch();route();toast('Kategori dihapus.')}
+function moveSheet(id){const d=S.docs.find(x=>x.id==id);if(!d)return;sheet(`<h2 style="margin-top:0">Pindah kategori</h2><div class="mut">${esc(d.title)}</div><label for="mv1">Kategori</label><select id="mv1" onchange="fillSubM()">${CATS.map(c=>`<option value="${c[0]}" ${c[0]==d.cat?'selected':''}>${c[2]} ${esc(c[1])}</option>`).join('')}</select><label for="mv2">Subfolder</label><select id="mv2"></select><div class="mut" style="margin-top:8px">File dipindah di Drive utama dan cadangan. Kalau cadangan belum terhubung, ia ikut pindah saat Anda sinkron.</div><button class="btn" onclick="moveDoc(${id})">Pindahkan</button><button class="btn alt" onclick="closeSheet()">Batal</button>`);fillSubM(d.sub)}
+function fillSubM(sel){const s=subs($('#mv1').value);$('#mv2').innerHTML='<option value="">(tanpa subfolder)</option>'+s.map(x=>`<option ${x.n==sel?'selected':''}>${esc(x.n)}</option>`).join('')}
+async function reparent(k,fid,path){const parent=await fold(k,path),cur=await(await g(k,'files/'+fid+'?fields=parents')).json();await g(k,'files/'+fid+'?addParents='+parent+'&removeParents='+(cur.parents||[]).join(','),{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{}'})}
+async function moveDoc(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const c=$('#mv1').value,sb=$('#mv2').value;if(c==d.cat&&sb==(d.sub||''))return toast('Kategori dan subfolder masih sama.');
+if(d.ids.a&&!T.a)return toast('Hubungkan Drive utama dulu.');let pend=false;
+for(const k of['a','b']){if(!d.ids[k])continue;if(!T[k]){pend=true;continue}try{await reparent(k,d.ids[k],pathOf(c,sb))}catch(e){if(k=='a')return toast('Gagal memindah di Drive utama: '+e.message);pend=true}}
+d.cat=c;d.sub=sb;if(pend&&d.ids.b)d.mvb=true;touch();closeSheet();route();toast(pend&&d.ids.b?'Dipindah di Drive utama. Cadangan ikut pindah saat sinkron.':'Dokumen dipindah.')}
+
+function route(keep){applyCats();if(!CID){$('#app').innerHTML=setup();nav('');return}const h=(location.hash||'#home').slice(1),[v,f]=h.split(':'),a=$('#app'),hq=keep&&$('#q'),pos=hq?$('#q').selectionStart:0;
 a.innerHTML=v=='docs'?docs(f):v=='family'?family():v=='set'?settings():home();nav(['docs','family','set'].includes(v)?v:'home');if(hq){const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}else window.scrollTo(0,0)}
 addEventListener('hashchange',()=>route());addEventListener('online',()=>route());addEventListener('offline',()=>route());route();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
